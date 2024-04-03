@@ -5,8 +5,12 @@ Welcome to the CoME-Tutorials wiki!
 <br>
 bla bla blabla bla blabla bla blabla bla blabla bla bla
 
+
+You can find the data required here: [test data](https://raw.githubusercontent.com/Pas-Kapli/CoME-Tutorials/main/exec-test/Gallotia.con.tre?token=GHSAT0AAAAAACP3N5I5U52Y43IZNKIRGOTWZQNZEIQ)
+
+or you can download it with:
 ```
-some code if necessary
+wget https://raw.githubusercontent.com/Pas-Kapli/CoME-Tutorials/blob/main/exec-test/Gallotia.con.tre
 ```
 </details>
 
