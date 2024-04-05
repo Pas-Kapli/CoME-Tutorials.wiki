@@ -84,6 +84,43 @@ muscle -align sequenceToAlign.txt -output msa_align.fa &> outMuscle
 </details>
 
 <details>
+<summary><b>Exercise 6 </summary>
+<br>
+You want to create maximum likelihood phylogeny using raxml-ng with data from the Thousand Genomes Project. You run the script, whose contents are shown below, which combines all the sequences into one file and then runs raxml-ng. The program runs, but produces many warning messages. Some of the warning messages reflect the variation in the data, while some of them are due to mistakes. What is the mistake? 
+
+```
+#!/bin/bash
+
+# This is so you can run the script multiple times
+# with adding the sequences multiple times
+rm -f msa.txt
+
+for seqfile in $(cat sequenceFiles.txt)
+do
+	name=$(cat $seqfile | awk '{ print $1}')
+
+	# Check to make sure sequence isn't empty
+	if [[  $(cat $seqfile | awk '{print $2}' | grep [^-]) ]]; then
+
+		seq=$(cat $seqfile | awk '{print $2}')
+
+	fi
+
+	# Add sequence to file
+	echo ${name} >> msa.txt
+	echo ${seq} >> msa.txt
+
+
+done
+
+
+raxml-ng --msa msa.txt --model JC --msa-format FASTA
+
+
+```
+</details>
+
+<details>
 <summary><b>Exercise 8 </summary>
 <br>
 You want to estimate a time calibrated phylogeny of several primates using mcmctree, a program in paml. You try to run the program using the code below, but you get an error message. Determine the cause of the error and correct it to estimate a time calibrated tree. Again, you may need to change the path to the mcmctree executable depending how you installed the program.
