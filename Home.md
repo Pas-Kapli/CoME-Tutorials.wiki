@@ -3,15 +3,43 @@ Welcome to the CoME-Tutorials wiki!
 <details>
 <summary><b>Exercise 1</b></summary>
 <br>
-bla bla blabla bla blabla bla blabla bla blabla bla bla
+You want to run a species delimitation analysis using [mPTP](https://github.com/Pas-Kapli/mptp) a tool that clusters the tips of a phylogeny into putative species. The only input required is a binary phylogenetic tree. Check the documentation [here](https://github.com/Pas-Kapli/mptp/wiki). 
 
+A basic command for performing the delimitation is the following:
 
-You can find the data required here: [test data](https://raw.githubusercontent.com/Pas-Kapli/CoME-Tutorials/main/exec-test/Gallotia.con.tre?token=GHSAT0AAAAAACP3N5I5U52Y43IZNKIRGOTWZQNZEIQ)
+```mptp --ml --multi --tree_file Gallotia.tre --output_file delimitation --outgroup Lacerta_lepida```
 
-or you can download it with:
+"Gallotia.tre" is the input tree file and "Lacerta_lepida" is one of the outgroups included in the dataset. 
+
+You can download the input tree file with the following command in your working directory:
+
 ```
-wget https://raw.githubusercontent.com/Pas-Kapli/CoME-Tutorials/blob/main/exec-test/Gallotia.con.tre
+wget Gallotia.tre
 ```
+
+If the analysis runs correctly we should see something like the following printed on the screen:
+
+```
+mptp 0.2.5_linux_x86_64, 15GB RAM, 8 cores
+https://github.com/Pas-Kapli/mptp
+Parsing tree file...
+Loaded unrooted tree...
+Converting to rooted tree...
+Number of edges greater than minimum branch length: 93 / 128
+Score Null Model: 267.532663
+Best score for multi coalescent rate: 379.572833
+LRT computed p-value: 0.000000
+Writing delimitation file delimitation.txt ...
+Number of delimited species: 10
+Creating SVG delimitation file delimitation.svg ...
+Done...
+```
+
+There should also be two output files in your home directory: delimitation.svg  delimitation.txt 
+
+**If that's not your outcome can you figure out what the problem might be?**
+
+
 </details>
 
 
@@ -46,12 +74,50 @@ muscle -align sequenceToAlign.txt -output msa_align.fa &> outMuscle
 <details>
 <summary><b>Exercise 3</summary>
 <br>
-bla bla blabla bla blabla bla blabla bla blabla bla bla
+
+raxml-ng with unaligned sequences
+
+Download the following dataset with the following command:
 
 ```
-some code if necessary
+wget  Gallotia.COI.fasta
 ```
+
+Try inferring a gene tree with the following raxml-ng command:
+```
+raxml-ng --search1 --msa Gallotia.COI.fasta --model GTR+G 
+```
+If the analysis runs correctly you should get the following output files in your working directory:
+
+Gallotia.COI.raxml.bestModel  Gallotia.COI.raxml.log  Gallotia.COI.raxml.reduced.phy
+Gallotia.COI.raxml.bestTree   Gallotia.COI.raxml.rba  Gallotia.COI.raxml.startTree
+
+**If that's not the case can you identify what the problem is?**
+
 </details>
+
+
+<details>
+<summary><b>Exercise 4</summary>
+<br>
+
+Download another Gallotia dataset with the following command:
+
+```
+wget  Gallotia.COI.fasta
+```
+
+Try inferring a gene-tree with the following command:
+```
+raxml-ng --search1 --msa seq.txt --model GTR+G --force
+```
+If the analysis runs correctly you should get the following output files in your working directory:
+seq.raxml.bestModel  seq.raxml.log  seq.raxml.reduced.phy
+seq.raxml.bestTree   seq.raxml.rba  seq.raxml.startTree
+
+**If that's not the case can you identify what the problem is?**
+</details>
+
 
 
 <details>
@@ -115,10 +181,34 @@ done
 
 
 raxml-ng --msa msa.txt --model JC --msa-format FASTA
-
-
 ```
 </details>
+
+<details>
+<summary><b>Exercise 7</summary>
+<br>
+Wrong path in raxml command
+
+You want to run a bash command that executes a chain of other tools as follows:
+1. It downloads a fasta file
+2. It aligns the sequences
+3. It runs a raxml phylogenetic inference
+4. It performs a species delimitation with mPTP
+
+If the script runs successfully it should print:
+
+```
+Step1: Downloading data.. This alignment contains 65 sequences
+Step2: Aligning sequences with mafft..
+Step3: Running RAxML..
+Step4: Running Species delimitation with mptp:
+Final result: The number of delimited species is 10
+```
+
+**Can you identify what went wrong?**
+
+</details>
+
 
 <details>
 <summary><b>Exercise 8 </summary>
