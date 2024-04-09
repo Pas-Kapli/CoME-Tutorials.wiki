@@ -3,7 +3,15 @@ Welcome to the CoME-Tutorials wiki!
 <details>
 <summary><b>Exercise 1 </summary>
 <br>
-You want to estimate a time calibrated phylogeny of several primates using mcmctree, a program in paml. You try to run the program using the code below, but you get an error message. Determine the cause of the error and correct it to estimate a time calibrated tree. Again, you may need to change the path to the mcmctree executable depending how you installed the program.
+You want to estimate a time calibrated phylogeny of several primates using mcmctree, a program in paml. The program required a control file which specifies the names of several input files, such as a file with the tree topology, model choices, priors, and MCMC parameters. A detailed description can be found in the manual. You can download the necessary files with
+
+```
+wget
+```
+
+You try to run the program using the code below, but you get an error message.(You may need to change the path to the mcmctree executable depending how you installed the program.)
+
+<b>Determine the cause of the error and correct it to estimate a time calibrated tree. 
 
 ```
 mcmctree mcmctree.ctl
