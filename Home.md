@@ -77,14 +77,15 @@ There should also be two output files in your home directory: delimitation.svg  
 <details>
 <summary><b>Exercise 3</summary>
 <br>
-You have several sequence files that you first need to combine into one file and then align. The sequence files are listed in sequenceFiles.txt. You've chosen to use the program muscle to create your alignment. 
+You have several sequence files created with data from the Thousand Genomes Project that you first need to combine into one file and then align. The sequence files are listed in sequenceFiles.txt. Download the files and untar them with the following commands.
 
 ```
 wget ex_3.tar.gz
 tar -xzvf ex_3.tar.gz
 ```
 
-The script below is in the file example3.sh. The script does not produce your alignment, msa_align.fa. Determine why you don't have the expected output. Note, you may have to change the path to muscle depending where you installed it. This is data from the Thousand Genomes Project.
+Take a look at the list of files in sequenceFiles.txt and some of the individual sequence files. 
+The script below is in the file example3.sh. It is supposed to combine the files and then align the sequences using muscle. The script does not produce your alignment, msa_align.fa.  Note, you may have to change the path to muscle depending where you installed it.
 
 ```
 #!/bin/bash
@@ -106,19 +107,21 @@ sed -i 's/\t/\n/g' sequenceToAlign.txt
 muscle -align sequenceToAlign.txt -output msa_align.fa &> outMuscle
 
 ```
+
+<b> Determine why the script does not produce the expected output.
 </details>
 
 <details>
 <summary><b>Exercise 4 </summary>
 <br>
-You want to create a multiple sequence alignment using the sequences listed in sequenceFiles.txt, similar to example 3. 
+You want to create a multiple sequence alignment using the sequences listed in sequenceFiles.txt, similar to example 3. Download the files and untar them using the following commands.
 
 ```
 wget ex_4.tar.gz
 tar -xzvf ex_4.tar.gz
 ```
 
-You run the script example4.sh, shown below. You notice a warning message in outMuscle. Determine the cause of the warning message and how you would run the program without warnings.
+You run the script example4.sh, shown below. You notice a warning message in outMuscle. 
 
 ```
 #!/bin/bash
@@ -142,6 +145,7 @@ sed -i 's/\t/\n/g' sequenceToAlign.txt
 muscle -align sequenceToAlign.txt -output msa_align.fa &> outMuscle
 
 ```
+<b> Determine the cause of the warning message and how you would run the program without warnings.
 </details>
 
 <details>
@@ -203,32 +207,33 @@ Final result: The number of delimited species is 10
 <details>
 <summary><b>Exercise 7 </summary>
 <br>
-You want to estimate a time calibrated phylogeny of HIV sequences using mcmctree, a program in paml. 
+You want to estimate a time calibrated phylogeny of HIV sequences using mcmctree, a program in paml. First, download and untar the necessary files.
 
 ```
 wget ex_7.tar.gz
 tar -xzvf ex_7.tar.gz
 ```
 
-You try to run the program using the code below, but you get an error message. Determine the cause of the error and correct it to estimate a time calibrated tree. Again, you may need to change the path to the mcmctree executable depending how you installed the program.
+You try to run the program using the code below, but you get an error message.  Again, you may need to change the path to the mcmctree executable depending how you installed the program. The manuals for paml and mcmctree are listed in Exercise 1.
 
 ```
 mcmctree mcmctree.ctl
 ```
+<b> Determine the cause of the error and correct it to estimate a time calibrated tree.
 </details>
 
 <b>Challenge Problems
 <details>
 <summary><b>Exercise 8 </summary>
 <br>
-You want to create maximum likelihood phylogeny using raxml-ng with data from the Thousand Genomes Project. 
+You want to create maximum likelihood phylogeny using raxml-ng with data from the Thousand Genomes Project. Download and untar the files.
 
 ```
 wget ex_8.tar.gz
 tar -xzvf ex_8.tar.gz
 ```
 
-You run the script, whose contents are shown below, which combines all the sequences into one file and then runs raxml-ng. The program runs, but produces many warning messages. Some of the warning messages reflect the variation in the data, while some of them are due to mistakes. What is the mistake? 
+You run the script, whose contents are shown below, which combines all the sequences into one file and then runs raxml-ng. The program runs, but produces many warning messages. 
 
 ```
 #!/bin/bash
@@ -258,6 +263,7 @@ done
 
 raxml-ng --msa msa.txt --model JC --msa-format FASTA
 ```
+<b> Some of the warning messages reflect the variation in the data, while some of them are due to mistakes. What is the mistake? 
 </details>
 
 <details>
