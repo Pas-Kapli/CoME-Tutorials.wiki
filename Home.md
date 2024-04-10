@@ -1,5 +1,44 @@
 Welcome to the CoME-Tutorials wiki!
 
+<b>Session Overview
+* Introduction: Using Manuals
+  * What does the program do? 
+    * Try some of the examples
+  * What are the command line arguments?
+    * Long vs short
+  * What are the input files?
+    * Which are required?
+    * Which are options?
+    * What is the format?
+  * Is there a control file?
+  * What is the output of the program?
+* Demo Exercises 1 and 2
+  * What do I want to happen? 
+  * Check the input files
+    * Do they exist?
+    * Are they in the right format?
+      * Actually open the files if possible using appropriate visualization software- FigTree, aliview, tracer, etc.
+      * If you can't visually inspect them, use unix tools to do a dummy check
+  * Run the program
+    * Did you get any errors or warnings?
+      * What are they? Are they informative?
+    * Did the program run to completion?
+  * Check the output files
+     * Do they exist?
+     * Do they make sense?
+       * Actually open the files if possible
+* Exercises on your own time. We know there are errors! That's the point!
+  * You can use: 
+    * Manuals
+    * Google
+    * Google groups/github
+    * Original papers (might not be that helpful depending on the issue)
+    * Your neighbor (if you've tried the manuals and google)
+* Discussion of exercises
+  * Warnings vs errors: There might be a problem vs there is a problem
+    * You should check for warnings!
+  * You should assume there may be errors every time you run a program or pipeline until you've tested it even if it ran for someone else
+
 <details>
 <summary><b>Exercise 1 </summary>
 <br>
