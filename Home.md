@@ -38,6 +38,8 @@ Welcome to the CoME-Tutorials wiki!
   * Warnings vs errors: There might be a problem vs there is a problem
     * You should check for warnings!
   * You should assume there may be errors every time you run a program or pipeline until you've tested it even if it ran for someone else
+    * Using different versions of program can lead to different errors. 
+    * You may also need to install libraries or other dependencies.
 
 <details>
 <summary><b>Exercise 1 </summary>
