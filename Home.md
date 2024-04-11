@@ -176,9 +176,9 @@ muscle -align sequenceToAlign.txt -output msa_align.fa &> outMuscle
 <summary><b>Exercise 5</summary>
 <br>
 
-raxml-ng with unaligned sequences
+You want to infer a phylogeny based on COI sequences for the genus _Gallotia_.
 
-Download the following dataset with the following command:
+Download the relevant dataset with the following command:
 
 ```
 wget  Gallotia.COI.fasta
@@ -188,6 +188,7 @@ Try inferring a gene tree with the following raxml-ng command:
 ```
 raxml-ng --search1 --msa Gallotia.COI.fasta --model GTR+G 
 ```
+
 If the analysis runs correctly you should get the following output files in your working directory:
 
 Gallotia.COI.raxml.bestModel  Gallotia.COI.raxml.log  Gallotia.COI.raxml.reduced.phy
@@ -204,11 +205,17 @@ Gallotia.COI.raxml.bestTree   Gallotia.COI.raxml.rba  Gallotia.COI.raxml.startTr
 <summary><b>Exercise 6</summary>
 <br>
 
-You want to run a bash command that executes a chain of other tools as follows:
+You want to run a bash script that executes a chain of other tools as follows:
 1. It downloads a fasta file
 2. It aligns the sequences
 3. It runs a raxml phylogenetic inference
 4. It performs a species delimitation with mPTP
+
+Download the script with:
+```
+wget bash-pipe.sh
+```
+
 
 If the script runs successfully it should print:
 
@@ -294,19 +301,19 @@ raxml-ng --msa msa.txt --model JC --msa-format FASTA
 <summary><b>Exercise 9</summary>
 <br>
 
-Download another Gallotia dataset with the following command:
+You want to infer a phylogeny using this small alignment "seq-small.fasta"
 
 ```
-wget  Gallotia.COI.fasta
+wget seq-small.fasta
 ```
 
 Try inferring a gene-tree with the following command:
 ```
-raxml-ng --search1 --msa seq.txt --model GTR+G --force
+raxml-ng --search1 --msa seq-small.fasta --model GTR+G --force
 ```
 If the analysis runs correctly you should get the following output files in your working directory:
-seq.raxml.bestModel  seq.raxml.log  seq.raxml.reduced.phy
-seq.raxml.bestTree   seq.raxml.rba  seq.raxml.startTree
+seq-small.raxml.bestModel  seq-small.raxml.log  seq-small.raxml.reduced.phy
+seq-small.raxml.bestTree   seq-small.raxml.rba  seq-small.raxml.startTree
 
 **If that's not the case can you identify what the problem is?**
 </details>
