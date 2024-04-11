@@ -10,8 +10,6 @@ In this tutorial, we present nine exercises, each deliberately designed to inclu
 
 Most exercises are based on popular software that will be often used throughout the workshop (e.g., s Muscle, MAFFT, RAxML-NG, PAML) as well as scripts and lesser-known programs like mPTP. We'll address the first two problems together, followed by independent work on exercises 3 to 7. Exercises 8 and 9 pose greater challenges, and are optional. 
 
-It's worth noting that while intentional problems are embedded within each exercise, additional and varied issues may arise due to differences in operating systems, installations, and executable program paths. This diversity adds depth to the practical experience.
-
 ## Demo Exercises:
 
 <details>
@@ -98,6 +96,7 @@ You can use:
 * Original papers (might not be that helpful depending on the issue) 
 * Your neighbour (if you've tried the manuals and google) 
 
+**Note** that while intentional problems are embedded within each exercise, additional and varied issues may arise due to differences in operating systems, installations, and executable program paths. This diversity adds depth to the practical.
 
 <details>
 <summary><b>Exercise 3</summary>
