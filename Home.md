@@ -1,45 +1,18 @@
-Welcome to the CoME-Tutorials wiki!
+## Introduction
+Scientific computer software, pipelines, and scripts used in phylogenomics are written by fellow researchers with a specific task or set of tasks in mind. As users, prior to integrating any such tool in our analysis it's imperative that we:
+1. Gain a comprehensive understanding of the tool's intended purpose and verify that it aligns with our research objectives.
+2. Familiarise with the input files (type of data/control files/formats), the options and command line used as well as have a clear expectation of what the output files should be.
+3. Keep in mind that tools are often NOT exhaustively tested, this means that error messages can often be unhelpful/non-specific or non-existing or in worst case scenario our output can be somehow wrong. 
+To ensure correct usage of the tool it is advisable to i) read the relevant documentation (manuals, INFO files, tutorials) and use test cases that might be provided with the tool, ii) resort to relevant user forums, i.e., google groups, git-hub pages where we can find help for similar problems by other users or ask directly the developers about potential problems we are facing.
 
-<b>Session Overview
-* Introduction: Using Manuals
-  * What does the program do? 
-    * Try some of the examples
-  * What are the command line arguments?
-    * Long vs short
-  * What are the input files?
-    * Which are required?
-    * Which are options?
-    * What is the format?
-  * Is there a control file?
-  * What is the output of the program?
-* Demo Exercises 1 and 2
-  * What do I want to happen? 
-  * Check the input files
-    * Do they exist?
-    * Are they in the right format?
-      * Actually open the files if possible using appropriate visualization software- FigTree, aliview, tracer, etc.
-      * If you can't visually inspect them, use unix tools to do a dummy check
-  * Run the program
-    * Did you get any errors or warnings?
-      * What are they? Are they informative?
-    * Did the program run to completion?
-  * Check the output files
-     * Do they exist?
-     * Do they make sense?
-       * Actually open the files if possible
-* Exercises on your own time. We know there are errors! That's the point!
-  * You can use: 
-    * Manuals
-    * Google
-    * Google groups/github
-    * Original papers (might not be that helpful depending on the issue)
-    * Your neighbor (if you've tried the manuals and google)
-* Discussion of exercises
-  * Warnings vs errors: There might be a problem vs there is a problem
-    * You should check for warnings!
-  * You should assume there may be errors every time you run a program or pipeline until you've tested it even if it ran for someone else
-    * Using different versions of program can lead to different errors. 
-    * You may also need to install libraries or other dependencies.
+## Troubleshooting tutorial
+In this tutorial, we present nine exercises, each deliberately designed to include specific problems for you to identify and, if possible, resolve. The primary objective is to cultivate a troubleshooting mindset for common issues encountered in phylogenomics analyses. 
+
+Most exercises are based on popular software that will be often used throughout the workshop (e.g., s Muscle, MAFFT, RAxML-NG, PAML) as well as scripts and lesser-known programs like mPTP. We'll address the first two problems together, followed by independent work on exercises 3 to 7. Exercises 8 and 9 pose greater challenges, and are optional. 
+
+It's worth noting that while intentional problems are embedded within each exercise, additional and varied issues may arise due to differences in operating systems, installations, and executable program paths. This diversity adds depth to the practical experience.
+
+## Demo Exercises:
 
 <details>
 <summary><b>Exercise 1 </summary>
@@ -113,6 +86,17 @@ There should also be two output files in your home directory: delimitation.svg  
 
 
 </details>
+
+## Work on your own
+
+Exercise on your own time. We know there are errors! That's the point! 
+
+You can use: 
+* Manuals 
+* Google 
+* Google groups/github 
+* Original papers (might not be that helpful depending on the issue) 
+* Your neighbour (if you've tried the manuals and google) 
 
 
 <details>
