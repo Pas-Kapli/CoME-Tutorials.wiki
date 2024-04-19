@@ -8,14 +8,14 @@ To ensure correct usage of the tool it is advisable to i) read the relevant docu
 ## Troubleshooting tutorial
 In this tutorial, we present nine exercises, each deliberately designed to include specific problems for you to identify and, if possible, resolve. The primary objective is to cultivate a troubleshooting mindset for common issues encountered in phylogenomics analyses. 
 
-Most exercises are based on popular software that will be often used throughout the workshop (e.g., s Muscle, MAFFT, RAxML-NG, PAML) as well as scripts and lesser-known programs like mPTP. We'll address the first two problems together, followed by independent work on exercises 3 to 7. Exercises 8 and 9 pose greater challenges, and are optional. 
+Most exercises are based on popular software that will be often used throughout the workshop (e.g., Muscle, MAFFT, RAxML-NG, PAML) as well as scripts and lesser-known programs like mPTP. We'll address the first two problems together, followed by independent work on exercises 3 to 7. Exercises 8 and 9 pose greater challenges, and are optional. 
 
 ## Demo Exercises:
 
 <details>
 <summary><b>Exercise 1 </summary>
 <br>
-You want to estimate a time calibrated phylogeny of several primates using mcmctree, a program in paml. The program required a control file which specifies the names of several input files, such as a file with the tree topology, model choices, priors, and MCMC parameters. A detailed description can be found in the manual. There are two ways to downloads the files. You can clone the github repository: 
+You want to estimate a time calibrated phylogeny of several primates using mcmctree, a program in paml. The program requires a control file which specifies the names of several input files, such as a file with the tree topology, model choices, priors, and MCMC parameters. A detailed description can be found in the manual. There are two ways to downloads the files. You can clone the github repository: 
 
 ```
 git clone https://github.com/Pas-Kapli/CoME-Tutorials.git
