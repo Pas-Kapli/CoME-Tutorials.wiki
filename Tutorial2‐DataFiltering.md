@@ -20,8 +20,7 @@ We will monitor how different filtering options affect the phylogenetic signal i
 We will do three types of filtering: 1) mild filtering for extreme gappyness reduction, 2) mainstream filtering with trimal, and 3) outlier filtering with PhylteR. We will evaluate their effect by means of average *monophyly score*.  The monophyly score measures how well, on average, each of the gene-trees reconstructs each of the phyla (i.e. clades that we are certain of their monophyly) included in the dataset. 
 
 
-
-### Description of data
+# Description of data
 
 We will use 98 samples corresponding to 21 phyla spanning the animal phylogeny. All samples used are publicly available in NCBI and other sources. The total amount of loci we will be using is 978.
 
@@ -38,7 +37,7 @@ The alignment of each orthologous group was carried out with the mafft-linsi app
 
 </details>
 
-### Set up and download data
+# Set up and download data
 
 Setup a directory for this tutorial and download the mafft alignments, the necessary python3 scripts and the "phyla-groups.txt" file that contains the grouping of taxa into phyla:
 
@@ -54,6 +53,7 @@ cd scripts
 wget XXX
 ```
 
+# Step 1 - understanding data
 
 **Q: How many sequences are there per locus?**
 
@@ -121,7 +121,6 @@ Tip: if you have access to a server you can parallelise the gene-tree searches w
 parallel --jobs 15 "raxml-ng --search1 --msa {}.mafft --model WAG+G" < Accs.txt
 ```
 
-
 We can now calculate the monophyly score
 
 ```
@@ -129,3 +128,23 @@ for i in *bestTree; do python3 ../scripts/monophyly-score.py $i ../phyla-groups.
 cd ../
 awk '{ total += $3 } END { if (NR > 0) print total / NR }' monophyly_scores-1.txt
 ```
+
+# Step 2 - filtering
+
+## Mild filtering
+
+## Trimal filtering
+
+## Phylter
+
+Besides alignment filtering there is often a step of identifying outlier sequences either due to artifactual (e.g. contaminations, misalignments) or real biological reasons (biases in state composition, rate of evolution etc.). There are several pipelines aiming to tackle such problems, however, the effect of data removal is not well understood.
+
+We will perform a filtering step with [PhylteR](https://academic.oup.com/mbe/article/40/11/msad234/7330000?login=false) and try to understand the effect to phylogenetic score of our gene-trees based on the monophyly score. 
+
+Infer gene-trees
+
+Calculate average monophyly score
+
+
+Q How much data were lost in each of the steps?
+Q Did the quality of the data improve?
