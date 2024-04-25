@@ -55,7 +55,7 @@ wget XXX
 
 # Step 1 - understanding data
 
-**Q: How many sequences are there per locus?**
+###  **Q: How many sequences are there per locus?**
 
 <details>
 <summary><b>Command</b></summary>
@@ -75,7 +75,7 @@ mkdir discarded
 mv EOG091G04FV.mafft EOG091G0BWJ.mafft EOG091G0I85.mafft EOG091G18YA.mafft EOG091G05N4.mafft discarded 
 ```
 
-**Q: How well represented are the animal phyla per locus?**
+### **Q: How well represented are the animal phyla per locus?**
 
 Hint: you will need to use the "phyla-groups.txt" that you downloaded earlier and use a nested for loop.
 
@@ -97,9 +97,9 @@ for j in *mafft; do echo -n "$j "; for i in `grep ">" $j | cut -f2 -d">"`; do gr
 ```
 </details>
 
-**Q: How do the alignments look like?** (open a few with seaview or something similar)
+### **Q: How do the alignments look like?** (open a few with seaview or something similar)
 
-**Q: Do you think it's ok to use them as they are? Can you identify some problems?**
+### **Q: Do you think it's ok to use them as they are? Can you identify some problems?**
 
 
 
@@ -142,15 +142,15 @@ Here we will use a popular alignment tool caller [Trimal](https://academic.oup.c
 
 ## Phylter
 
-Besides alignment filtering there is often a step of identifying outlier sequences either due to artifactual (e.g. contaminations, misalignments) or real biological reasons (biases in state composition, rate of evolution etc.). There are several pipelines aiming to tackle such problems, however, the effect of data removal is not well understood.
+Besides alignment filtering, there is often a step of identifying outlier sequences either due to artifactual (e.g. contaminations, misalignments) or real biological reasons (biases in state composition, rate of evolution etc.). There are several pipelines aiming to tackle such problems, however, the effect of data removal is not well understood.
 
 We will perform a filtering step with [PhylteR](https://academic.oup.com/mbe/article/40/11/msad234/7330000?login=false) and we will try to understand the effect of this filtering to the phylogenetic signal of our gene-trees based on the monophyly score. 
 
 
 Infer gene-trees
 
-Calculate average monophyly score
+Calculate the average monophyly score
 
 
-Q How much data were lost in each of the steps?
-Q Did the quality of the data improve?
+### Q How much data was lost in each of the steps?
+### Q Did the quality of the data improve?
