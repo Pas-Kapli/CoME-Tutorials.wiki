@@ -14,7 +14,7 @@ We will use a dataset aiming to represent the animal phylogeny (a description of
 We will first get an understanding of the data, how many loci are there, how many samples per locus etc. 
 
 **Step 2:**
-We will monitor how different filtering options affect the phylogenetic signal in our data. Filtering is most often based on ad hoc criteria regarding alignment quality such as gappyness and sequence similarity or by retaining only the alignment positions that are robust to changes to alignment parameters. Nevertheless, reports on the impact of alignment trimming on the quality of downstream phylogenetic analysis vary and hence trimming should be used cautiously. 
+We will monitor how different filtering options affect the phylogenetic signal in our data.
 
 
 We will do three types of filtering: 1) mild filtering for extreme gappyness reduction, 2) mainstream filtering with trimal, and 3) outlier filtering with PhylteR. We will evaluate their effect by means of average *monophyly score*.  The monophyly score measures how well, on average, each of the gene-trees reconstructs each of the phyla (i.e. clades that we are certain of their monophyly) included in the dataset. 
@@ -134,12 +134,18 @@ awk '{ total += $3 } END { if (NR > 0) print total / NR }' monophyly_scores-1.tx
 ## Mild filtering
 
 ## Trimal filtering
+Alignment site filtering is most often based on ad hoc criteria regarding alignment quality such as gappyness and sequence similarity or by retaining only the alignment positions that are robust to changes to alignment parameters. Nevertheless, reports on the impact of alignment trimming on the quality of downstream phylogenetic analysis vary and hence trimming should be used cautiously. 
+
+Here we will use a popular alignment tool caller [Trimal](https://academic.oup.com/bioinformatics/article/25/15/1972/213148?login=false) and we will try to understand the effect of this filtering to the phylogenetic signal of our gene-trees based on the monophyly score. 
+
+
 
 ## Phylter
 
 Besides alignment filtering there is often a step of identifying outlier sequences either due to artifactual (e.g. contaminations, misalignments) or real biological reasons (biases in state composition, rate of evolution etc.). There are several pipelines aiming to tackle such problems, however, the effect of data removal is not well understood.
 
-We will perform a filtering step with [PhylteR](https://academic.oup.com/mbe/article/40/11/msad234/7330000?login=false) and try to understand the effect to phylogenetic score of our gene-trees based on the monophyly score. 
+We will perform a filtering step with [PhylteR](https://academic.oup.com/mbe/article/40/11/msad234/7330000?login=false) and we will try to understand the effect of this filtering to the phylogenetic signal of our gene-trees based on the monophyly score. 
+
 
 Infer gene-trees
 
