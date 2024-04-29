@@ -94,17 +94,18 @@ for j in *mafft; do echo -n "$j "; for i in `grep ">" $j | cut -f2 -d">"`; do gr
 
 ### **Q: How do the alignments look like?** (open a few with seaview or something similar)
 
-### **Q: Do you think it's ok to use them as they are? Can you identify some problems?**
+### **Q: Do you think it's ok to use them as they are? Do you identify some problems?**
 
 
 
-### Calculate the average monophyly score across loci
+## Calculate the average monophyly score across loci
 
 To calculate the average monophyly score we need the gene trees, therefore we need to perform a tree search. Even with the simplest tree search command shown below it will take hours to infer all 978 trees. You can do one of the inferences and download the remaining of trees with the wget command provided below
 
 ```
 cd ..
-mkdir gene-trees-phase1
+mkdir original-trees
+cd original-trees
 raxml-ng --search1 --msa ../mafft/EOG091G1CLN.mafft --model WAG+G --prefix EOG091G1CLN.mafft
 rm *
 wget original-trees
@@ -119,11 +120,13 @@ parallel --jobs 15 "raxml-ng --search1 --msa {}.mafft --model WAG+G" < Accs.txt
 We can now calculate the monophyly score
 
 ```
-cd original-trees
 for i in *bestTree; do python3 ../scripts/monophyly-score.py $i ../phyla-groups.txt; done >  ../monophyly_scores-original.txt
 cd ../
 awk '{ total += $3 } END { if (NR > 0) print total / NR }' monophyly_scores-original.txt
 ```
+
+_Takes a couple of minutes.._
+
 
 # Step 2 - filtering
 
