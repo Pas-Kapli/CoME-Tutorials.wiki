@@ -143,8 +143,11 @@ for i in *mafft; do ../scripts/filter_gappy_taxa.py $i 0.8; done
 ###Remove loci that contain < 10 phyla representatives.
 ```
 mkdir discarded2
-mv `for j in *nogappy; do echo -n "$j "; for i in `grep ">" $j | cut -f2 -d">"`; do grep $i ../phyla-groups.txt; done | cut -f1 -d$'\t' | sort | uniq -c | wc -l; done | awk '$2 < 10'  | cut -f 1 -d" " | paste -s -d" "` discarded2/
+for j in *nogappy; do echo -n "$j "; for i in `grep ">" $j | cut -f2 -d">"`; do grep $i ../phyla-groups.txt; done | cut -f1 -d$'\t' | sort | uniq -c | wc -l; done | awk '$2 < 10'  | cut -f 1 -d" " | paste -s -d" " > files-to-move.txt
+mv `cat files-to-move.txt` discarded2/
+rm files-to-move.txt
 ```
+
 ### Remove columns with all missing data but a single taxon.
 ```
 for i in *nogappy; do ../scripts/filter_alignment-sites.py $i 1; done
@@ -153,13 +156,15 @@ rm *nogappy
 
 ### Download gene-trees
 ```
+cd ..
+mkdir mild-filtering-trees
+cd mkdir mild-filtering-trees
 wget mild-filtering-trees
 ```
 
 ### Recalculate monophyly score
 ```
-cd mild-filtering-trees
-for i in *bestTree; do python3 monophyly-score.py $i ../phyla-all-groups-sub.txt; done > ../monophyly_scores-mild-filtering.txt
+for i in *bestTree; do python3 ../scripts/monophyly-score.py $i ../phyla-groups.txt; done > ../monophyly_scores-mild-filtering.txt
 cd ..
 awk '{ total += $3 } END { if (NR > 0) print total / NR }' monophyly_scores-mild-filtering.txt
 ```
@@ -178,12 +183,14 @@ for i in *mafft; do trimal -automated1 -in $i -out $i.trimal; done
 ### Download gene-trees
 ```
 cd ../
+mkdir trimal-trees
+cd mkdir trimal-trees
 wget trimal-trees
 ```
 
 ### Recalculate monophyly score
-```
 
+```
 for i in *.bestTree; do python3 ../scripts/monophyly-score.py $i ../phyla-groups.txt; done > ../monophyly_scores-trimal.txt
 cd ../
 awk '{ total += $3 } END { if (NR > 0) print total / NR }' monophyly_scores-trimal.txt
@@ -209,14 +216,17 @@ within R
 > results <- phylter(trees, bvalue = 0, distance = "patristic", k = 3, k2 = 3, Norm = "median", Norm.cutoff = 0.001, gene.names = NULL, test.island = TRUE, verbose = TRUE, stop.criteria = 1e-5, InitialOnly = FALSE, normalizeby = "row", parallel = TRUE)
 > results$Final$Outliers
 > write.phylter(results, file = "phylter.out"
+ctl+d
 ```
 ### Download the gene-trees and re-calculate the average monophyly score
 ```
 cd ../
+mkdir phylteR-trees
+cd mkdir phylteR-trees
 wget  XXXXXXX
-cd phylteR-trees
-for i in *trimal.raxml.bestTree; do python3 ../monophyly-score.py $i ../phyla-all-groups-sub.txt; done > ../monophyly_scores-phylteR.txt
-awk '{ total += $3 } END { if (NR > 0) print total / NR }' monophyly_scores-4.txt
+for i in *trimal.raxml.bestTree; do python3 ../scripts/monophyly-score.py $i ../phyla-groups.txt; done > ../monophyly_scores-phylteR.txt
+cd ../
+awk '{ total += $3 } END { if (NR > 0) print total / NR }' monophyly_scores-phylteR.txt
 ```
 
 
