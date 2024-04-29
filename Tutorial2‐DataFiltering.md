@@ -133,12 +133,56 @@ awk '{ total += $3 } END { if (NR > 0) print total / NR }' monophyly_scores-1.tx
 
 ## Mild filtering
 
+### Remove sequences that have >80% missing data.
+
+```
+NEEDS CONVERTING TO PYTHON3
+for i in *mafft; do ../scripts/filter_gappy_taxa.py $i 0.8; done
+```
+
+###Remove loci that contain < 10 phyla representatives.
+```
+mkdir discarded2
+mv `for j in *nogappy; do echo -n "$j "; for i in `grep ">" $j | cut -f2 -d">"`; do grep $i ../phyla-groups.txt; done | cut -f1 -d$'\t' | sort | uniq -c | wc -l; done | awk '$2 < 10'  | cut -f 1 -d" " | paste -s -d" "` discarded2/
+```
+### Remove columns with all missing data but a single taxon.
+```
+for i in *nogappy; do ../scripts/filter_alignment-sites.py $i 1; done
+rm *nogappy
+```
+
+### Download gene-trees
+```
+wget
+```
+
+### Recalculate monophyly score
+```
+for i in *bestTree; do python3 monophyly-score.py $i ../phyla-all-groups-sub.txt; done > monophyly_scores-2.txt
+
+awk '{ total += $3 } END { if (NR > 0) print total / NR }' monophyly_scores-2.txt
+```
+
 ## Trimal filtering
 Alignment site filtering is most often based on ad hoc criteria regarding alignment quality such as gappyness and sequence similarity or by retaining only the alignment positions that are robust to changes to alignment parameters. Nevertheless, reports on the impact of alignment trimming on the quality of downstream phylogenetic analysis vary and hence trimming should be used cautiously. 
 
 Here we will use a popular alignment tool caller [Trimal](https://academic.oup.com/bioinformatics/article/25/15/1972/213148?login=false) and we will try to understand the effect of this filtering to the phylogenetic signal of our gene-trees based on the monophyly score. 
 
+### Run Trimal
+```
+for i in *mafft; do trimal -automated1 -in $i -out $i.trimal; done
+```
+### Download gene-trees
+```
+wget
+```
 
+### Recalculate monophyly score
+```
+for i in *.bestTree; do python3 ../scripts/monophyly-score.py $i ../phyla-groups.txt; done > monophyly_scores-4.txt
+
+awk '{ total += $3 } END { if (NR > 0) print total / NR }' monophyly_scores-4.txt
+```
 
 ## Phylter
 
@@ -147,10 +191,32 @@ Besides alignment filtering, there is often a step of identifying outlier sequen
 We will perform a filtering step with [PhylteR](https://academic.oup.com/mbe/article/40/11/msad234/7330000?login=false) and we will try to understand the effect of this filtering to the phylogenetic signal of our gene-trees based on the monophyly score. 
 
 
-Infer gene-trees
+```
+cd  ../gene-trees-phase2
+cat *bestTree > all-trees-phase2.txt
+R
+```
 
-Calculate the average monophyly score
+within R
+```
+> library(phylter)
+> trees <- ape::read.tree("all-trees-phase2.txt")
+> results <- phylter(trees, bvalue = 0, distance = "patristic", k = 3, k2 = 3, Norm = "median", Norm.cutoff = 0.001, gene.names = NULL, test.island = TRUE, verbose = TRUE, stop.criteria = 1e-5, InitialOnly = FALSE, normalizeby = "row", parallel = TRUE)
+> results$Final$Outliers
+> write.phylter(results, file = "phylter.out"
+```
+
+Download gene-trees and calculate average monophyly score
+```
+wget  XXXXXXX
+
+for i in *trimal.raxml.bestTree; do python3 ../monophyly-score.py $i ../phyla-all-groups-sub.txt; done > monophyly_scores-4.txt
+
+awk '{ total += $3 } END { if (NR > 0) print total / NR }' monophyly_scores-4.txt
+```
 
 
-### Q How much data was lost in each of the steps?
+### Q How much data were lost in each of the steps?
 ### Q Did the quality of the data improve?
+### Q Do you think the results would change if you re-did the gene-tree inferences at each step?
+### Q What would be an alternative explanation for the score drop in trimal results?
