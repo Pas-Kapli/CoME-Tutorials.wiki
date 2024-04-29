@@ -1,10 +1,10 @@
 # Introduction
 
-In modern phylogenomic analysis, we are often dealing with hundreds of loci and it becomes impossible to work on each of them individually. The automated handling of so many files (via pipelines, for-loops etc) makes the analysis possible but at the same time there is the risk that we get alienated from our data. In other words, we might have built a faulty impression of our data corresponding more on expectations rather than reality. 
+In modern phylogenomic analysis, we are often dealing with hundreds of loci and it becomes impossible to work on each of them individually. The automated handling of so many files (via pipelines, for-loops etc) makes the analysis possible but at the same time, there is the risk that we get alienated from our data. In other words, we might have built a faulty impression of our data corresponding more to expectations rather than reality. 
 
-The **first aim** of this practical is to help you build a mindset of looking at your data and maintaining an understanding of our data when we do data manipulations like data filtering. 
+The **first aim** of this practical is to help us build a mindset of getting a sense of our data and maintaining an understanding throughout data manipulations like data filtering. 
 
-The **second aim** is to help you practice bash commands and scripting with files and analyses related to phylogenomics. For several of the task you will need to use scripting (in all cases it will be possible to do it with bash otherwise a script will be provided) to find the answer. It is strongly recommended that you try to understand the commands or even construct them on your own. In most cases, there is more than one way of completing the task.
+The **second aim** is to help you practice bash commands and scripting with files and analyses related to phylogenomics. For several of the tasks, scripting is required for finding the answer - in all cases it will be possible to do it with bash otherwise a script will be provided. The commands are given but it is recommended to try to understand the commands or even construct them on your own. In most cases, there is more than one way of completing the task.
 
 # Overview of exercise:
 
@@ -131,7 +131,7 @@ awk '{ total += $3 } END { if (NR > 0) print total / NR }' monophyly_scores-1.tx
 
 # Step 2 - filtering
 
-## Mild filtering
+## Mild site/taxa filtering
 
 ### Remove sequences that have >80% missing data.
 
@@ -163,7 +163,7 @@ for i in *bestTree; do python3 monophyly-score.py $i ../phyla-all-groups-sub.txt
 awk '{ total += $3 } END { if (NR > 0) print total / NR }' monophyly_scores-2.txt
 ```
 
-## Trimal filtering
+## Trimal site filtering
 Alignment site filtering is most often based on ad hoc criteria regarding alignment quality such as gappyness and sequence similarity or by retaining only the alignment positions that are robust to changes to alignment parameters. Nevertheless, reports on the impact of alignment trimming on the quality of downstream phylogenetic analysis vary and hence trimming should be used cautiously. 
 
 Here we will use a popular alignment tool caller [Trimal](https://academic.oup.com/bioinformatics/article/25/15/1972/213148?login=false) and we will try to understand the effect of this filtering to the phylogenetic signal of our gene-trees based on the monophyly score. 
@@ -184,7 +184,7 @@ for i in *.bestTree; do python3 ../scripts/monophyly-score.py $i ../phyla-groups
 awk '{ total += $3 } END { if (NR > 0) print total / NR }' monophyly_scores-4.txt
 ```
 
-## Phylter
+## Phylter - taxa/locus filtering
 
 Besides alignment filtering, there is often a step of identifying outlier sequences either due to artifactual (e.g. contaminations, misalignments) or real biological reasons (biases in state composition, rate of evolution etc.). There are several pipelines aiming to tackle such problems, however, the effect of data removal is not well understood.
 
