@@ -39,13 +39,15 @@ Setup a directory for this tutorial and download the mafft alignments, the neces
 ```
 mkdir practical2
 cd practical2
-wget XXX phyla-groups.txt
+wget https://raw.githubusercontent.com/Pas-Kapli/CoME-Tutorials/main/data-filtering/phyla-groups.txt
 mkdir mafft 
-wget XXX alignments
+wget https://github.com/Pas-Kapli/CoME-Tutorials/raw/main/data-filtering/alignments/mafft.tar.gz
+tar xvzf mafft.tar.gz
 cd ../
 mkdir scripts
 cd scripts
-wget XXX
+wget https://github.com/Pas-Kapli/CoME-Tutorials/raw/main/data-filtering/scripts/scripts.tar.gz
+tar -xvzf scripts.tar.gz
 ```
 
 # Step 1 - understanding data
@@ -108,7 +110,8 @@ mkdir original-trees
 cd original-trees
 raxml-ng --search1 --msa ../mafft/EOG091G1CLN.mafft --model WAG+G --prefix EOG091G1CLN.mafft
 rm *
-wget original-trees
+wget https://github.com/Pas-Kapli/CoME-Tutorials/raw/main/data-filtering/trees/original-trees.tar.gz
+tar -xvzf original-trees.tar.gz
 ```
 
 Tip: if you have access to a server you can parallelise the gene-tree searches with the bash command "parallel". Example command:
@@ -159,7 +162,8 @@ rm *nogappy
 cd ..
 mkdir mild-filtering-trees
 cd mkdir mild-filtering-trees
-wget mild-filtering-trees
+wget https://github.com/Pas-Kapli/CoME-Tutorials/raw/main/data-filtering/trees/mild-filt-trees.tar.gz
+tar -xvzf mild-filt-trees.tar.gz
 ```
 
 ### Recalculate monophyly score
@@ -185,7 +189,8 @@ for i in *mafft; do trimal -automated1 -in $i -out $i.trimal; done
 cd ../
 mkdir trimal-trees
 cd mkdir trimal-trees
-wget trimal-trees
+wget https://github.com/Pas-Kapli/CoME-Tutorials/raw/main/data-filtering/trees/trimal-trees.tar.gz
+tar -xvcf trimal-trees.tar.gz
 ```
 
 ### Recalculate monophyly score
@@ -223,7 +228,9 @@ ctl+d
 cd ../
 mkdir phylteR-trees
 cd mkdir phylteR-trees
-wget  XXXXXXX
+wget  https://github.com/Pas-Kapli/CoME-Tutorials/raw/main/data-filtering/trees/phylteR-trees.tar.gz
+tar -xvzf phylteR-trees.tar.gz
+
 for i in *trimal.raxml.bestTree; do python3 ../scripts/monophyly-score.py $i ../phyla-groups.txt; done > ../monophyly_scores-phylteR.txt
 cd ../
 awk '{ total += $3 } END { if (NR > 0) print total / NR }' monophyly_scores-phylteR.txt
