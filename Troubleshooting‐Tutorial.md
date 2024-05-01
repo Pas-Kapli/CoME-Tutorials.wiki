@@ -50,14 +50,14 @@ You want to run a species delimitation analysis using [mPTP](https://github.com/
 
 A basic command for performing the delimitation is the following:
 
-```mptp --ml --multi --tree_file Gallotia.tre --output_file delimitation --outgroup Lacerta_lepida```
+```mptp --ml --multi --tree_file Gallotia.con.tre --output_file delimitation --outgroup Lacerta_lepida```
 
 "Gallotia.tre" is the input tree file and "Lacerta_lepida" is one of the outgroups included in the dataset. 
 
 You can download the input tree file with the following command in your working directory:
 
 ```
-wget Gallotia.tre
+wget [Gallotia.tre](https://raw.githubusercontent.com/Pas-Kapli/CoME-Tutorials/main/ex_2/Gallotia.con.tre)
 ```
 
 If the analysis runs correctly we should see something like the following printed on the screen:
@@ -181,7 +181,9 @@ You want to infer a phylogeny based on COI sequences for the genus _Gallotia_.
 Download the relevant dataset with the following command:
 
 ```
-wget  Gallotia.COI.fasta
+mkdir exe5
+cd exe5
+wget https://raw.githubusercontent.com/Pas-Kapli/CoME-Tutorials/main/ex_5/Gallotia.COI.fasta
 ```
 
 Try inferring a gene tree with the following raxml-ng command:
@@ -213,7 +215,9 @@ You want to run a bash script that executes a chain of other tools as follows:
 
 Download the script with:
 ```
-wget bash-pipe.sh
+mkdir exe6
+cd exe6
+wget https://raw.githubusercontent.com/Pas-Kapli/CoME-Tutorials/main/ex_6/bash-pipe.sh
 ```
 
 
@@ -304,7 +308,9 @@ raxml-ng --msa msa.txt --model JC --msa-format FASTA
 You want to infer a phylogeny using this small alignment "seq-small.fasta"
 
 ```
-wget seq-small.fasta
+mkdir exe9
+cd exe9
+wget https://raw.githubusercontent.com/Pas-Kapli/CoME-Tutorials/main/ex_9/seq-new.txt
 ```
 
 Try inferring a gene-tree with the following command:
