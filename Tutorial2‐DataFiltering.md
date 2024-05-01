@@ -130,6 +130,7 @@ awk '{ total += $3 } END { if (NR > 0) print total / NR }' monophyly_scores-orig
 
 _Takes a couple of minutes.._
 
+In case you had trouble creating it here is the [monophyly_scores-original.txt](https://raw.githubusercontent.com/Pas-Kapli/CoME-Tutorials/main/data-filtering/monophyly_scores/monophyly_scores-original.txt)
 
 # Step 2 - filtering
 
@@ -173,6 +174,8 @@ cd ..
 awk '{ total += $3 } END { if (NR > 0) print total / NR }' monophyly_scores-mild-filtering.txt
 ```
 
+In case you had trouble creating it here is the [monophyly_scores-original.txt](https://raw.githubusercontent.com/Pas-Kapli/CoME-Tutorials/main/data-filtering/monophyly_scores/monophyly_scores-mild-filtering.txt)
+
 ## Trimal site filtering
 
 Alignment site filtering is most often based on ad hoc criteria regarding alignment quality such as gappyness and sequence similarity or by retaining only the alignment positions that are robust to changes to alignment parameters. Nevertheless, reports on the impact of alignment trimming on the quality of downstream phylogenetic analysis vary and hence trimming should be used cautiously. 
@@ -200,6 +203,8 @@ for i in *.bestTree; do python3 ../scripts/monophyly-score.py $i ../phyla-groups
 cd ../
 awk '{ total += $3 } END { if (NR > 0) print total / NR }' monophyly_scores-trimal.txt
 ```
+
+In case you had trouble creating it here is the [monophyly_scores-original.txt](https://raw.githubusercontent.com/Pas-Kapli/CoME-Tutorials/main/data-filtering/monophyly_scores/monophyly_scores-trimal.txt)
 
 ## Phylter - taxa/locus filtering
 
@@ -235,7 +240,7 @@ for i in *trimal.raxml.bestTree; do python3 ../scripts/monophyly-score.py $i ../
 cd ../
 awk '{ total += $3 } END { if (NR > 0) print total / NR }' monophyly_scores-phylteR.txt
 ```
-
+In case you had trouble creating it here is the [monophyly_scores-original.txt](https://raw.githubusercontent.com/Pas-Kapli/CoME-Tutorials/main/data-filtering/monophyly_scores/monophyly_scores-phylteR.txt)
 
 ### Q How much data was lost in each of the steps?
 ### Q Did the quality of the data improve?
