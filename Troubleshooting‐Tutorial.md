@@ -25,7 +25,7 @@ cd CoME-Tutorials
 If you clone the repository, it will include all of the files for this tutorial. You do not need to do it for each exercise. Alternatively, you can download the necessary files and then extract them from the tar file.
 
 ```
-wget ex_1.tar.gz
+wget https://raw.githubusercontent.com/Pas-Kapli/CoME-Tutorials/main/ex_1.tar.gz
 tar -xzvf ex_1.tar.gz
 ```
 
@@ -104,7 +104,7 @@ You can use:
 You have several sequence files created with data from the Thousand Genomes Project that you first need to combine into one file and then align. The sequence files are listed in sequenceFiles.txt. Download the files and untar them with the following commands.
 
 ```
-wget ex_3.tar.gz
+wget https://raw.githubusercontent.com/Pas-Kapli/CoME-Tutorials/main/ex_3.tar.gz
 tar -xzvf ex_3.tar.gz
 ```
 
@@ -141,7 +141,7 @@ muscle -align sequenceToAlign.txt -output msa_align.fa &> outMuscle
 You want to create a multiple sequence alignment using the sequences listed in sequenceFiles.txt, similar to example 3. Download the files and untar them using the following commands.
 
 ```
-wget ex_4.tar.gz
+wget https://raw.githubusercontent.com/Pas-Kapli/CoME-Tutorials/main/ex_4.tar.gz
 tar -xzvf ex_4.tar.gz
 ```
 
@@ -245,7 +245,7 @@ Final result: The number of delimited species is 10
 You want to estimate a time calibrated phylogeny of HIV sequences using mcmctree, a program in paml. First, download and untar the necessary files.
 
 ```
-wget ex_7.tar.gz
+wget https://raw.githubusercontent.com/Pas-Kapli/CoME-Tutorials/main/ex_7.tar.gz
 tar -xzvf ex_7.tar.gz
 ```
 
@@ -264,7 +264,7 @@ mcmctree mcmctree.ctl
 You want to create maximum likelihood phylogeny using raxml-ng with data from the Thousand Genomes Project. Download and untar the files.
 
 ```
-wget ex_8.tar.gz
+wget https://raw.githubusercontent.com/Pas-Kapli/CoME-Tutorials/main/ex_8.tar.gz
 tar -xzvf ex_8.tar.gz
 ```
 
