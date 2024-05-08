@@ -220,6 +220,11 @@ cd exe6
 wget https://raw.githubusercontent.com/Pas-Kapli/CoME-Tutorials/main/ex_6/bash-pipe.sh
 ```
 
+Make the script executable:
+```
+chmod u+x bash-pipe.sh
+```
+
 
 If the script runs successfully it should print:
 
