@@ -1,10 +1,6 @@
 # Introduction
 
-In modern phylogenomic analysis, we are often dealing with hundreds of loci and it becomes impossible to work on each of them individually. The automated handling of so many files (via pipelines, for-loops etc) makes the analysis possible but at the same time, there is the risk that we get alienated from our data. In other words, we might have built a faulty impression of our data corresponding more to expectations rather than reality. 
-
-The **first aim** of this practical is to help us build a mindset of getting a sense of our data and maintaining an understanding throughout data manipulations like data filtering. 
-
-The **second aim** is to help you practice bash commands and scripting with files and analyses related to phylogenomics. For several of the tasks, scripting is required to find the answer - in all cases, it will be possible to do it with bash otherwise a script will be provided. The commands are given but it is recommended to try to understand the commands or even construct them on your own. In most cases, there is more than one way of completing the task.
+In contemporary phylogenomic analysis, managing hundreds of loci is common, making it impractical to evaluate each one individually. This often leads to the automation of analysis processes and a reliance on pipelines to filter data before conducting phylogenetic analyses. However, it's crucial to comprehensively understand each analysis step and its implications for our data. In this tutorial, we'll track our data through various alignment filtering stages and evaluate the impact of each on the phylogenetic signal. Our approach mirrors that of [Tan et al., 2015](https://academic.oup.com/sysbio/article/64/5/778/1685763?login=false) highlighting that conventional filtering pipelines may not consistently enhance our data.
 
 # Overview of exercise:
 
@@ -30,6 +26,9 @@ Ultimately we will fill out the following table:
 |Mild filtering | ? | ? |
 |Trimal | ? | ? |
 |PhylteR | ? |  ? |
+
+
+The exercise also serves for practising bash commands and scripting with files and analyses related to phylogenomics. For several of the tasks, scripting is required to find the answer - in all cases, it will be possible to do it with bash otherwise a script will be provided. The commands are given, but trying to understand the commands or even constructing them on your own is recommended. In most cases, there is more than one way of completing the task.
 
 
 # Set up the directory and download the data
@@ -262,14 +261,13 @@ cd mkdir phylteR-trees
 wget  https://github.com/Pas-Kapli/CoME-Tutorials/raw/main/data-filtering/trees/phylteR-trees.tar.gz
 tar -xvzf phylteR-trees.tar.gz
 
-for i in *trimal.raxml.bestTree; do python3 ../scripts/monophyly-score.py $i ../phyla-groups.txt; done > ../monophyly_scores-phylteR.txt
+for i in *bestTree; do python3 ../scripts/monophyly-score.py $i ../phyla-groups.txt; done > ../monophyly_scores-phylteR.txt
 cd ../
 awk '{ total += $3 } END { if (NR > 0) print total / NR }' monophyly_scores-phylteR.txt
 ```
 In case you had trouble creating it here is the [monophyly_scores-original.txt](https://raw.githubusercontent.com/Pas-Kapli/CoME-Tutorials/main/data-filtering/monophyly_scores/monophyly_scores-phylteR.txt)
 
-### Q How much data was lost in each of the steps?
+
 ### Q Did the quality of the data improve?
 ### Q How do our results compare to those reported by [Tan et al., 2015](https://academic.oup.com/sysbio/article/64/5/778/1685763?login=false)
 ### Q Do you think the results would change if you re-did the gene-tree inferences at each step?
-### Q What would be an alternative explanation for the score drop in trimal results?
