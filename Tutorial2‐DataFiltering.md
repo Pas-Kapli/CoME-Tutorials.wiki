@@ -19,7 +19,7 @@ We will monitor how 3 different filtering options affect the phylogenetic signal
 2) mainstream site-filtering with trimal
 3) outlier filtering with PhylteR
 
-We will evaluate the effect of each of these steps using the average *monophyly score*.  The monophyly score measures how well, on average, each of the gene-trees reconstructs each of the phyla (i.e. clades that we are certain of their monophyly) included in the dataset. Here is the assingment of samples to phyla for this dataset: [phyla-groups.txt](https://raw.githubusercontent.com/Pas-Kapli/CoME-Tutorials/main/data-filtering/phyla-groups.txt)
+We will evaluate the effect of each of these steps using the average *monophyly score*.  The monophyly score measures how well, on average, each of the gene-trees reconstructs each of the phyla (i.e. clades that we are certain of their monophyly) included in the dataset. Here is the assignment of samples to phyla for this dataset: [phyla-groups.txt](https://raw.githubusercontent.com/Pas-Kapli/CoME-Tutorials/main/data-filtering/phyla-groups.txt)
 
 Ultimately we will fill out the following table:
 
@@ -32,25 +32,47 @@ Ultimately we will fill out the following table:
 |PhylteR | ? |  ? |
 
 
-# Set up and download data
+# Set up the directory and download the data
 
 Setup a directory for this tutorial and download the mafft alignments, the necessary python3 scripts and the "phyla-groups.txt" file that contains the grouping of taxa into phyla:
 
 ```
 mkdir practical2
 cd practical2
+
+#Download the assignment of samples to phyla
 wget https://raw.githubusercontent.com/Pas-Kapli/CoME-Tutorials/main/data-filtering/phyla-groups.txt
-mkdir mafft 
+
+mkdir mafft
+cd mafft 
+
+#Download the mafft alignments and extract them from the compressed file
 wget https://github.com/Pas-Kapli/CoME-Tutorials/raw/main/data-filtering/alignments/mafft.tar.gz
-tar xvzf mafft.tar.gz
+tar -xvzf mafft.tar.gz
+rm mafft.tar.gz
+
 cd ../
 mkdir scripts
 cd scripts
+
+#Download a set of scripts we will need later
 wget https://github.com/Pas-Kapli/CoME-Tutorials/raw/main/data-filtering/scripts/scripts.tar.gz
 tar -xvzf scripts.tar.gz
+rm scripts.tar.gz
 ```
 
-# Step 1 - understanding data
+# Step 1 - data assessment
+
+###  **Q: How many samples are in total across all loci?**
+<details>
+<summary><b>Command</b></summary>
+<br>
+
+```
+cd ../mafft
+for i in *mafft; do grep ">" $i ; done | sort -u | wc -l
+```
+</details>
 
 ###  **Q: How many sequences are there per locus?**
 
@@ -59,7 +81,6 @@ tar -xvzf scripts.tar.gz
 <br>
 
 ```
-cd ../mafft
 for i in *mafft; do echo -n "$i "; grep ">" $i | wc -l; done | sort -n -k2
 ```
 
@@ -81,7 +102,7 @@ Hint: you will need to use the "phyla-groups.txt" that you downloaded earlier an
 <br>
 
 ```
-for j in *mafft; do for i in `grep ">" $j | cut -f2 -d">"`; do grep $i ../phyla-groups.txt; done | cut -f1 -d$'\t' | sort | uniq -c | wc -l; done | sort -n
+for j in *mafft; do for i in `grep ">" $j | cut -f2 -d">"`; do grep $i ../phyla-groups.txt; done | cut -f1 -d$'\t' | sort -u | wc -l; done | sort -n
 
 ```
 (..takes a couple of minutes)
@@ -90,13 +111,15 @@ for j in *mafft; do for i in `grep ">" $j | cut -f2 -d">"`; do grep $i ../phyla-
 Use this alternative if you want the filename to show up:
 
 ```
-for j in *mafft; do echo -n "$j "; for i in `grep ">" $j | cut -f2 -d">"`; do grep $i ../phyla-groups.txt; done | cut -f1 -d$'\t' | sort | uniq -c | wc -l; done | sort -n -k 2
+for j in *mafft; do echo -n "$j "; for i in `grep ">" $j | cut -f2 -d">"`; do grep $i ../phyla-groups.txt; done | cut -f1 -d$'\t' | sort -u | wc -l; done | sort -n -k 2
 ```
 </details>
 
+### **Q: Should we worry about phyla representation with these data?**
+
 ### **Q: How do the alignments look like?** (open a few with seaview or something similar)
 
-### **Q: Do you think it's ok to use them as they are? Do you identify some problems?**
+### **Q: Do you think it's ok to use them as they are?**
 
 
 
@@ -110,8 +133,11 @@ mkdir original-trees
 cd original-trees
 raxml-ng --search1 --msa ../mafft/EOG091G1CLN.mafft --model WAG+G --prefix EOG091G1CLN.mafft
 rm *
+
+#Download the pre-calculated ML trees
 wget https://github.com/Pas-Kapli/CoME-Tutorials/raw/main/data-filtering/trees/original-trees.tar.gz
 tar -xvzf original-trees.tar.gz
+rm original-trees.tar.gz
 ```
 
 Tip: if you have access to a server you can parallelise the gene-tree searches with the bash command "parallel". Example command:
@@ -139,9 +165,8 @@ In case you had trouble creating it here is the [monophyly_scores-original.txt](
 ### Remove sequences that have >80% missing data.
 
 ```
-NEEDS CONVERTING TO PYTHON3
 cd mafft
-for i in *mafft; do ../scripts/filter_gappy_taxa.py $i 0.8; done
+for i in *mafft; do python3 ../scripts/filter_gappy_taxa.py $i 0.8; done
 ```
 
 ###Remove loci that contain < 10 phyla representatives.
@@ -154,17 +179,18 @@ rm files-to-move.txt
 
 ### Remove columns with all missing data but a single taxon.
 ```
-for i in *nogappy; do ../scripts/filter_alignment-sites.py $i 1; done
+for i in *nogappy; do python3 ../scripts/filter_alignment-sites.py $i 1; done
 rm *nogappy
 ```
 
-### Download gene-trees
+### Download the pre-calculated gene-trees
 ```
 cd ..
 mkdir mild-filtering-trees
-cd mkdir mild-filtering-trees
+cd mild-filtering-trees
 wget https://github.com/Pas-Kapli/CoME-Tutorials/raw/main/data-filtering/trees/mild-filt-trees.tar.gz
 tar -xvzf mild-filt-trees.tar.gz
+rm mild-filt-trees.tar.gz
 ```
 
 ### Recalculate monophyly score
