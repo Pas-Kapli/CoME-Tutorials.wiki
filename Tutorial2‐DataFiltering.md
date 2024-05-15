@@ -15,11 +15,11 @@ We will first get a sense of the data, how many loci are there, how many samples
 
 **Step 2:**
 We will monitor how 3 different filtering options affect the phylogenetic signal in these data.
-1) mild filtering for extreme gappyness reduction
+1) mild filtering for removing extreme gappyness
 2) mainstream site-filtering with trimal
 3) outlier filtering with PhylteR
 
-We will evaluate the effect of each of these steps using the average *monophyly score*.  The monophyly score measures how well, on average, each of the gene-trees reconstructs each of the phyla (i.e. clades that we are certain of their monophyly) included in the dataset. 
+We will evaluate the effect of each of these steps using the average *monophyly score*.  The monophyly score measures how well, on average, each of the gene-trees reconstructs each of the phyla (i.e. clades that we are certain of their monophyly) included in the dataset. Here is the assingment of samples to phyla for this dataset: [phyla-groups.txt](https://raw.githubusercontent.com/Pas-Kapli/CoME-Tutorials/main/data-filtering/phyla-groups.txt)
 
 Ultimately we will fill out the following table:
 
