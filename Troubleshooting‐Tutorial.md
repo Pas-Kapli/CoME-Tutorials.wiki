@@ -57,7 +57,7 @@ A basic command for performing the delimitation is the following:
 You can download the input tree file with the following command in your working directory:
 
 ```
-wget [Gallotia.tre](https://raw.githubusercontent.com/Pas-Kapli/CoME-Tutorials/main/ex_2/Gallotia.con.tre)
+wget https://raw.githubusercontent.com/Pas-Kapli/CoME-Tutorials/main/ex_2/Gallotia.con.tre
 ```
 
 If the analysis runs correctly we should see something like the following printed on the screen:
