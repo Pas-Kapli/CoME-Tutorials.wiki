@@ -250,7 +250,7 @@ within R
 > trees <- ape::read.tree("all-trees-mild-filtering.txt")
 > results <- phylter(trees, bvalue = 0, distance = "patristic", k = 3, k2 = 3, Norm = "median", Norm.cutoff = 0.001, gene.names = NULL, test.island = TRUE, verbose = TRUE, stop.criteria = 1e-5, InitialOnly = FALSE, normalizeby = "row", parallel = TRUE)
 > results$Final$Outliers
-> write.phylter(results, file = "phylter.out"
+> write.phylter(results, file = "phylter.out")
 ctl+d
 ```
 ### Download the gene-trees and re-calculate the average monophyly score
