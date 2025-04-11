@@ -3,7 +3,7 @@ Scientific computer software, pipelines, and scripts used in phylogenomics are w
 1. Gain a comprehensive understanding of the tool's intended purpose and verify that it aligns with our research objectives.
 2. Familiarise with the input files (type of data/control files/formats), the options and command line used as well as have a clear expectation of what the output files should be.
 3. Keep in mind that tools are often NOT exhaustively tested, this means that error messages can often be unhelpful/non-specific or non-existing or in worst case scenario our output can be somehow wrong. 
-To ensure correct usage of the tool it is advisable to i) read the relevant documentation (manuals, INFO files, tutorials) and use test cases that might be provided with the tool, ii) resort to relevant user forums, i.e., google groups, git-hub pages where we can find help for similar problems by other users or ask directly the developers about potential problems we are facing.
+To ensure correct usage of the tool it is advisable to i) read the relevant documentation (manuals, INFO files, tutorials) and use test cases that might be provided with the tool, ii) resort to relevant user forums, i.e., google groups, GitHub pages where we can find help for similar problems by other users or ask directly the developers about potential problems we are facing.
 
 ## Troubleshooting tutorial
 In this tutorial, we present nine exercises, each deliberately designed to include specific problems for you to identify and, if possible, resolve. The primary objective is to cultivate a troubleshooting mindset for common issues encountered in phylogenomics analyses. 
@@ -34,9 +34,8 @@ You try to run the program using the code below, but you get an error message. (
 ```
 mcmctree mcmctree.ctl
 ```
-The tutorial for mcmctree can be found at http://abacus.gene.ucl.ac.uk/software/MCMCtree.Tutorials.pdf .
-The manual for all of paml can be found at http://abacus.gene.ucl.ac.uk/software/pamlDOC.pdf .
-There are multiple versions of the paml documentation. You can feel free to use whichever you find, but the ones above should be sufficient.
+The wiki for mcmctree can be found at https://github.com/abacus-gene/paml/wiki/MCMCtree.
+Mcmctree is part of the paml package, the wiki for all of paml can be found <a href="https://github.com/abacus-gene/paml/wiki">here</a>.
 
 <b>Determine the cause of the error and correct it to estimate a time calibrated tree. 
 
@@ -46,7 +45,7 @@ There are multiple versions of the paml documentation. You can feel free to use 
 <details>
 <summary><b>Exercise 2</b></summary>
 <br>
-You want to run a species delimitation analysis using [mPTP](https://github.com/Pas-Kapli/mptp) a tool that clusters the tips of a phylogeny into putative species. The only input required is a binary phylogenetic tree. Check the documentation [here](https://github.com/Pas-Kapli/mptp/wiki). 
+You want to run a species delimitation analysis using <a href="https://github.com/Pas-Kapli/mptp">mPTP</a> a tool that clusters the tips of a phylogeny into putative species. The only input required is a binary phylogenetic tree. Check the documentation <a href="https://github.com/Pas-Kapli/mptp/wiki">here</a>.
 
 A basic command for performing the delimitation is the following:
 
@@ -310,7 +309,7 @@ raxml-ng --msa msa.txt --model JC --msa-format FASTA
 <summary><b>Exercise 9</summary>
 <br>
 
-You want to infer a phylogeny using this small alignment "seq-small.fasta"
+You want to infer a phylogeny using this small alignment "seq-new.fasta"
 
 ```
 mkdir exe9
@@ -320,11 +319,11 @@ wget https://raw.githubusercontent.com/Pas-Kapli/CoME-Tutorials/main/ex_9/seq-ne
 
 Try inferring a gene-tree with the following command:
 ```
-raxml-ng --search1 --msa seq-small.fasta --model GTR+G --force
+raxml-ng --search1 --msa seq-new.fasta --model GTR+G --force
 ```
 If the analysis runs correctly you should get the following output files in your working directory:
-seq-small.raxml.bestModel  seq-small.raxml.log  seq-small.raxml.reduced.phy
-seq-small.raxml.bestTree   seq-small.raxml.rba  seq-small.raxml.startTree
+seq-new.raxml.bestModel  seq-new.raxml.log  seq-new.raxml.reduced.phy
+seq-new.raxml.bestTree   seq-new.raxml.rba  seq-new.raxml.startTree
 
 **If that's not the case can you identify what the problem is?**
 </details>
