@@ -1,6 +1,6 @@
 In the next steps, we will perform phylogenetic inference under Maximum likelihood. There are two very popular tools for this task [RAxML-ng](https://github.com/amkozlov/raxml-ng) and [IQtree](https://github.com/iqtree). The two tools are very similar in their core functions and should provide identical results under identical parameters. The team of RAxML has been focusing more on developing techniques for accelerating the likelihood calculation and covering more efficiently the tree space. The team of IQTree has invested in providing a wider variety of substitution models and auxiliary functions to phylogenetic inference. 
 
-We will be using RAxML as the main tool for the tutorial but the equivalent IQtree commands will also be provided throughout the exercise (except when there is no correspondence among the two tools). 
+We will be using IQtree as the main tool for the tutorial but the equivalent RAxML commands will also be provided throughout the exercise (except when there is no correspondence among the two tools). 
 
 Move into the "phylo" folder:
 
@@ -143,7 +143,7 @@ raxml-ng --all --msa ../../filtered-alignments/locus_1.fasta.mafft.filtered --mo
 
 
 ***
-[Dataset](https://github.com/Pas-Kapli/phylophysalia2023/wiki/Dataset) | [Alignment](https://github.com/Pas-Kapli/phylophysalia2023/wiki/Alignment) | [Gene-Tree ML Inference](https://github.com/Pas-Kapli/phylophysalia2023/wiki/Maximum-Likelihood-Gene-Tree-Inference) | [Concatenation ML Inference](https://github.com/Pas-Kapli/phylophysalia2023/wiki/Concatenation%E2%80%90Partitioned-Maximum-Likelihood-inference)
+[Dataset](https://github.com/Pas-Kapli/CoME-Tutorials/wiki/Dataset) | [Alignment](https://github.com/Pas-Kapli/CoME-Tutorials/wiki/Alignment) | [Gene-Tree ML Inference](https://github.com/Pas-Kapli/CoME-Tutorials/wiki/Maximum-Likelihood-Gene-Tree-Inference) 
 
 ***
 
