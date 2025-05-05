@@ -29,12 +29,12 @@ Prepare the folders that we will be using throughout the tutorial
 ```bash
 mkdir lizard-exercise
 cd lizard-exercise
-mkdir data alignments concatenation phylo filtered_alignments
+mkdir data alignments phylo filtered_alignments
 
 
 # Enter the "data" folder and download the compressed fasta files and uncompress
 cd data 
-wget https://github.com/Pas-Kapli/CoME-Tutorials/tree/main/tutorial1/fasta-files.tar.gz
+wget https://github.com/Pas-Kapli/CoME-Tutorials/raw/refs/heads/main/tutorial1/fasta-files.tar.gz
 tar -xvzf fasta-files.tar.gz
 rm fasta-files.tar.gz
 ```
@@ -43,10 +43,11 @@ Use [`alan`](https://github.com/mpdunne/alan) to display one of the alignments i
 ```
 alan locus_1.fasta
 ```
+_Or any other alignment viewer if you are working on your laptop (e.g. [seaview](https://doua.prabi.fr/software/seaview))_
 
 You will notice that the sequences are not aligned! We need to align them before moving to phylogenetic inference.
 
-Type `:q` to exit the alan viewer.
+Type `q` to exit the alan viewer.
 
 
 Next, [alignment and alignment filtering](https://github.com/Pas-Kapli/CoME-Tutorials/wiki/Alignment)
