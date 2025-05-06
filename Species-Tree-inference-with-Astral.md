@@ -44,4 +44,4 @@ They are sensible only for internal branches and those terminal branches that co
 ### Support values
 Branch support values measure the support for a quadripartition (the four clusters around a branch) and not the bipartition, as is commonly done.
 
-**Q: is your Astral tree similar to the concatenation and published tree?
+**Q: is your Astral tree similar to the concatenation and published tree?**
