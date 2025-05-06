@@ -1,13 +1,14 @@
 
 ## Concatenation of filtered data
 
-Make sure you are still in the `phylo` folder. 
+Go back to your `lizard-exercise/phylo` folder from yesterday. 
 
 Using IQTree2 it is possible to concatenate multiple independent alignments into a super-alignment.
  
 ```bash
-cd ../../concatenation
-iqtree2 -p ../filtered_alignments/ --out-aln concatenated.fas
+mkdir concatenation
+cd concatenation
+iqtree2 -p ../../filtered_alignments/ --out-aln concatenated.fas
 ls
 concatenated.fas  concatenated.fas.nex  concatenated.fas.partitions
 ```
@@ -63,14 +64,14 @@ For closely related taxa it might make sense to use the `linked` option while fo
 iqtree2 -s concatenated.fas -spp concatenated.fas.partitions -m GTR+G -pre iqtree-T5 -b 100
 
 # Or download the resulting files: 
-wget https://github.com/Pas-Kapli/phylophysalia2023/raw/refs/heads/main/first-day/concat-iqtree-gtr.tar.gz
+wget https://github.com/Pas-Kapli/CoME-Tutorials/raw/refs/heads/main/tutorial2/concat-iqtree-gtr.tar.gz
 tar -xvzf concat-iqtree-gtr.tar.gz
 
 # IQtree command for running under the best fitting model per partition 
 iqtree2 -s concatenated.fas -spp concatenated.fas.partitions -pre iqtree-T6 -b 100 -m TEST
 
 # Or download the resulting files: 
-wget https://github.com/Pas-Kapli/phylophysalia2023/raw/refs/heads/main/first-day/concat-iqtree-model-sel.tar.gz
+wget https://github.com/Pas-Kapli/CoME-Tutorials/raw/refs/heads/main/tutorial2/concat-iqtree-model-sel.tar.gz
 tar -xvzf concat-iqtree-model-sel.tar.gz
 
 # RAxML-ng command:
@@ -80,12 +81,12 @@ raxml-ng --all --msa concatenated.fas --model concatenated.fas.partitions --bs-t
 **Q: Check the average bootstrap support, did it improve compared to the individual gene-trees?**
 **Q: open the tree with figtree or seaview, did all the support values improve?**
 
-## Compare your inferred tree to the published topology
+## Compare your inferred trees and to the published topology
 
 ```bash
 #Download the published tree:
 cd ../phylo
-wget https://raw.githubusercontent.com/Pas-Kapli/phylophysalia2023/main/first-day/figa-topology.tre
+wget https://github.com/Pas-Kapli/CoME-Tutorials/raw/refs/heads/main/tutorial2/figa-topology.tre
 iqtree2 -rf figa-topology.tre concat-iqtree-gtr/iqtree-T5.treefile
 ```
 
@@ -96,60 +97,8 @@ Concordance analysis in IQTree quantifies the proportion of gene trees supportin
 ```bash
 mkdir concordance
 cd concordance
-cat ../../phylo/all-GTR/*treefile > gene_trees-gtr.nwk
+cat ../all-GTR/*treefile > gene_trees-gtr.nwk
 iqtree2 -t ../concat-iqtree-gtr/iqtree-T5.contree --gcf gene_trees-gtr.nwk --prefix concord
 ```
-
-[Dataset](https://github.com/Pas-Kapli/phylophysalia2023/wiki/Dataset) | [Alignment](https://github.com/Pas-Kapli/phylophysalia2023/wiki/Alignment) | [Gene-Tree ML Inference](https://github.com/Pas-Kapli/phylophysalia2023/wiki/Maximum-Likelihood-Gene-Tree-Inference) | [Concatenation ML Inference](https://github.com/Pas-Kapli/phylophysalia2023/wiki/Concatenation%E2%80%90Partitioned-Maximum-Likelihood-inference)
-
-
-# OPTIONAL PART
-## Number of starting trees
-
-`--tree pars{N},rand{M}` option specifies the number of starting trees
-
-Although, the default settings is a reasonable choice for many practical cases, computational resources permitting, we might want to increase the number of starting trees to explore the tree space more thoroughly:
-
-```bash
-raxml-ng --msa concatenated.fas --model partitions.txt --prefix T6 --tree pars{15},rand{15}
-
-# IQTree
-# iqtree -s concatenated.fas -spp partitions.txt -pre T6 -ntop 15
-```
-Conversely, we can perform a quick-and-dirty search from a single random starting tree using the `--search1` command:
-
-```bash
-raxml-ng --search1 --msa concatenated.fas --model partitions.txt --prefix T7
-```
-
-See the difference in Final log-likelihood with the following command:
-
-```bash
-grep "Final LogLikelihood:" T*log
-```
-
-There are some differences but are they because of the topology?
-`--rfdist` computes topological Robinson-Foulds (RF) distances among the trees
-
-We can check this by using the `--rfdist` command to compute the topological Robinson-Foulds (RF) distance among all trees:
-
-```bash
-cat *bestTree > mltrees
-raxml-ng --rfdist --tree mltrees --prefix RF2
-```
-
-Use `cat` to examine the .rfDistances file.
-
-**Q: are there topological differences this time? what does this tell us?**
-
-## Parallelization
-
-By default, RAxML-NG will use a set of heuristics to determine the most efficient parallelization scheme given the specific dataset, analysis parameters and hardware configuration at hand. If multiple tree inferences are requested (e.g., with --search or --all command), then RAxML-NG will consider running multiple searches ("workers") in parallel (coarse-grained parallelization). If the alignment is long then it might be suitable to run with multiple threads (fine-grained parallelization).
-
-It will automatically determine the "reasonable" number of threads based on the total number of tree searches, alignment length, available memory, and CPU cores.
-
-**Q Check in the concatenation.raxml.log file, how many threads did it decide to use in this case?**
-
-Try alternative parallelization schemes to test whether it will run faster.
 
 [Dataset](https://github.com/Pas-Kapli/phylophysalia2023/wiki/Dataset) | [Alignment](https://github.com/Pas-Kapli/phylophysalia2023/wiki/Alignment) | [Gene-Tree ML Inference](https://github.com/Pas-Kapli/phylophysalia2023/wiki/Maximum-Likelihood-Gene-Tree-Inference) | [Concatenation ML Inference](https://github.com/Pas-Kapli/phylophysalia2023/wiki/Concatenation%E2%80%90Partitioned-Maximum-Likelihood-inference)
