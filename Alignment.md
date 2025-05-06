@@ -67,7 +67,7 @@ mv *mafft ../alignments
 cd ../alignments
 
 # Download the alignments if you prefer:
-# wget -cO - https://github.com/Pas-Kapli/phylophysalia2023/raw/main/first-day/alignments.tar.gz?raw=true > alignments.tar.gz
+# wget https://github.com/Pas-Kapli/CoME-Tutorials/raw/refs/heads/main/tutorial1/alignments.tar.gz
 # tar -xvzf alignments.tar.gz
 # rm alignments.tar.gz
 ```
@@ -90,25 +90,25 @@ We will use a custom python script for a very mild trimming approach that aims t
 Go to the "filtered_alignments" folder and download the `filtering.py`
 ```bash
 cd ../filtered_alignments
-wget https://raw.githubusercontent.com/Pas-Kapli/phylophysalia2023/refs/heads/main/first-day/filtering.py
+wget https://github.com/Pas-Kapli/CoME-Tutorials/raw/refs/heads/main/tutorial1/filtering.py
 chmod +x filtering.py
 ```
 
 For filtering a single alignment:
 ```bash
-./filtering.py ../alignments/locus_10.fasta.mafft test.fasta.filtered --diff_threshold 0.4 --missing_threshold 0.5 --alignment_missing_threshold 0.5
+./filtering.py ../alignments/locus_10.fasta.mafft test.fasta.filtered --diff_threshold 0.4 --missing_threshold 0.5 --alignment_missing_threshold 0.5 --column_missing_threshold 0.5 --format fasta --min_alignment_length 100
 
-rm test.fasta.filter
+rm test.fasta.filtered
 ```
 
 For filtering all of the alignments with a `for loop`:
 ```bash
-for i in ../alignments/*mafft; do ./filtering.py $i $(basename "$i").filtered --diff_threshold 0.4 --missing_threshold 0.5 --alignment_missing_threshold 0.5; done
+for i in ../alignments/*mafft; do ./filtering.py $i $(basename "$i").filtered --diff_threshold 0.4 --missing_threshold 0.5 --alignment_missing_threshold 0.5 --column_missing_threshold 0.5 --format fasta --min_alignment_length 100; done
 
 mv filtering.py ../
 ```
 
-## **Q: How many loci and sequences were removed?**
+## **Q: Where any loci or sequences removed?**
 
 Next, [Gene Tree reconstruction with Maximum Likelihood](https://github.com/Pas-Kapli/CoME-Tutorials/wiki/Maximum-Likelihood-Gene-Tree-Inference)
 
