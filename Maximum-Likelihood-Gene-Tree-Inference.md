@@ -82,7 +82,7 @@ The default option in iqtree is to compare the likelihood or BIC/AIC scores amon
 Let's see what were the best-fitting model selected across the loci:
 
 ```bash
-grep "Best-fit model" *.log | cut -f 3 -d":" | cut -f2 -d" " | sort | uniq -c
+grep "Best-fit model" *.log | cut -f 3 -d":" | cut -f2 -d" " | sort | uniq -c | sed "s/^ *//g" | sort -n -k1
 ```
 
 Check what each models is in the [iqtree manual](http://www.iqtree.org/doc/iqtree-doc.pdf) page 139.
