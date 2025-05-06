@@ -10,7 +10,7 @@ Astral runs in two steps:
 
 ## **Step 1:** Estimation of the gene-trees. 
 
-We saw how to do that on the [first day](https://github.com/Pas-Kapli/phylophysalia2023/wiki/First-Day) of the workshop:
+We saw how to do that [here](https://github.com/Pas-Kapli/CoME-Tutorials/wiki/Maximum-Likelihood-Gene-Tree-Inference#maximum-likelihood-tree-inference):
 
 ```bash
 #Collect all the ML trees in a single file 
