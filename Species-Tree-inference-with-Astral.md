@@ -1,15 +1,9 @@
 [Astral](https://github.com/smirarab/ASTRAL) is species tree inference program that takes as input a set of pre-computed unrooted gene-trees. Astral is statistically consistent under the multi-species coalescent model and it is therefore often used as an alternative to the concatenation approach for assessing whether the case under study might be affected by the Anomaly Zone. 
 
-Download the [data](https://github.com/Pas-Kapli/phylophysalia2023/wiki/Species-tree-inference-(Baobab-dataset)#dataset):
-
 ```bash
-mkdir baobap-astral
-cd baobap-astral
-
-#Download the data in the new folder
-wget https://github.com/Pas-Kapli/phylophysalia2023/raw/main/data/baobap-loci.tar.gz
-tar -xvzf baobap-loci.tar.gz
-rm baobap-loci.tar.gz
+cd lizard-exercise/phylo
+mkdir astral-tree
+cd astral-tree
 ```
 
 Astral runs in two steps:
@@ -19,21 +13,9 @@ Astral runs in two steps:
 We saw how to do that on the [first day](https://github.com/Pas-Kapli/phylophysalia2023/wiki/First-Day) of the workshop:
 
 ```bash
-# This will take about 2 minutes
-for i in locus-*; do iqtree2 -m GTR+G -s $i; done
-
 #Collect all the ML trees in a single file 
-cat *treefile > baobap-mltrees.txt 
-
-#Create a new folder
-mkdir species-tree
-
-#Move your trees in the new folder
-mv baobap-mltrees.txt species-tree
-cd species-tree
-
-#Or download the file with the trees in the "species-tree" folder if you prefer:
-wget https://raw.githubusercontent.com/Pas-Kapli/phylophysalia2023/main/data/baobap-mltrees.txt
+cat ../all-GTR/*treefile > all-GTR.trees
+cat ../all-modeltest/*treefile > all-modeltest.trees
 ```
 
 ## **Step 2:** Tree inference with astral.
@@ -42,34 +24,13 @@ wget https://raw.githubusercontent.com/Pas-Kapli/phylophysalia2023/main/data/bao
 Astral requires primarily one input file, a simple text file with all the gene-trees in newick format like the one we created above. 
 However, if the dataset contains multiple individuals from the same species it is also helpful to include a "mapping file" with the following format:
 
-```
-species_name [number of individuals] individual_1 individual_2 ...
-
-species_name:individual_1,individual_2,...
-```
-
-Particularly for the baobaps the map file looks like this:
-```
-Adig:Adi001,Adi002
-Agra:Aga001,Aga002	
-Agre:Age001	
-Amad:Ama006,Ama018	
-Arub:Aru001,Aru127	
-Smic:Smi165	
-``` 
-
-Download it as follows:
-```bash
-wget https://raw.githubusercontent.com/Pas-Kapli/phylophysalia2023/main/data/baobab.Astral.map.txt
-```
-
 ### Running Astral
-Having the map file ("baobab.Astral.map.txt") and the input gene-trees ("baobap-mltrees.txt"), we can now run Astral:
+Having the input gene-trees ("all-GTR.trees" or "all-modeltest.trees"), we can now run Astral:
 
 ```bash
-astral -i baobap-mltrees.txt -o baobap-astral.tre -a baobab.Astral.map.txt 2> baobap-astral.log
+astral -i all-GTR.trees -o astral-all-GTR.tree 2> astral-all-GTR.log
+astral -i all-modeltest.trees -o astral-all-modeltest.tree 2> astral-all-modeltest.log
 ```
-You can visualize the astral tree on your computer using e.g. seaview or figtree
 
 ## Astral Output
 
@@ -83,4 +44,4 @@ They are sensible only for internal branches and those terminal branches that co
 ### Support values
 Branch support values measure the support for a quadripartition (the four clusters around a branch) and not the bipartition, as is commonly done.
 
-**Q: is your Astral tree compatible with the tree [here](https://github.com/Pas-Kapli/phylophysalia2023/wiki/Species-tree-inference-(Baobab-dataset)#dataset)**
+**Q: is your Astral tree similar to the concatenation and published tree?
