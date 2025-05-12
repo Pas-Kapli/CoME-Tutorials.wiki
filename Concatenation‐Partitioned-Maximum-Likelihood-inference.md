@@ -101,4 +101,4 @@ cat ../all-GTR/*treefile > gene_trees-gtr.nwk
 iqtree2 -t ../concat-iqtree-gtr/iqtree-T5.contree --gcf gene_trees-gtr.nwk --prefix concord
 ```
 
-[Dataset](https://github.com/Pas-Kapli/phylophysalia2023/wiki/Dataset) | [Alignment](https://github.com/Pas-Kapli/phylophysalia2023/wiki/Alignment) | [Gene-Tree ML Inference](https://github.com/Pas-Kapli/phylophysalia2023/wiki/Maximum-Likelihood-Gene-Tree-Inference) | [Concatenation ML Inference](https://github.com/Pas-Kapli/phylophysalia2023/wiki/Concatenation%E2%80%90Partitioned-Maximum-Likelihood-inference)
+#### Next: [Species-Tree inference with Astral](https://github.com/Pas-Kapli/CoME-Tutorials/wiki/Species-Tree-inference-with-Astral)
